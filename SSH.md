@@ -4,6 +4,7 @@ Table of Contents
    * [Laptop Client](#laptop-client)
       * [Putty SSH Client](#putty-ssh-client)
    * [Mobile SSH Clients](#mobile-ssh-clients)
+      * [JuiceSSH Client](#juicessh-client)
    * [Troubleshoot SSH Issues](#troubleshoot-ssh-issues)
       * [When SSH is automatically enabled/disabled](#when-ssh-is-automatically-enableddisabled)
       * [Invalid Format when trying to connect](#invalid-format-when-trying-to-connect)
@@ -13,19 +14,20 @@ Table of Contents
 # Laptop Client
 ## Putty SSH Client
 
-Putty is a simple beginner friendly way to connect to a comma device via SSH.
+
+Putty is a simple beginner friendly way to connect to a KommuVision via SSH.
 1. Download and install [Putty.](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 2. Get the IP address of your KommuVision in settings under `Settings > WiFi > Open WiFi Settings > More Options > Three Dots in Top Left > Advanced` (Please make sure your KommuVision and your computer connect to the same WiFi)
 3. Make sure `Settings > Network > Enable SSH` is enabled. It should be green.
-7. Open Putty, and enter the hostname as `root@<ip_address>` where <ip_address> is your device IP and leave the port to `8022`
+4. Open Putty, and enter the hostname as `root@<ip_address>` where <ip_address> is your device IP and leave the port to `8022`
 
 ![Putty Main Page](https://user-images.githubusercontent.com/3046315/87094708-3561bc00-c1f4-11ea-96c9-0029bda9664e.png)
 
-8. Load the private key file in `Connection > SSH > Auth > Private key for authentication`:
+5. Load the private key file in `Connection > SSH > Auth > Private key for authentication`:
 
 ![Putty Private Key](https://user-images.githubusercontent.com/3046315/86837824-54c1e300-c054-11ea-9b61-fdbfefa8e834.png)
 
-9. Finally, click `Open` on the bottom of the program, and if all works correctly, an SSH connection will be created. You will see a prompt with "root@localhost:/data/openpilot$"
+6. Finally, click `Open` on the bottom of the program, and if all works correctly, an SSH connection will be created. You will see a prompt with "root@localhost:/data/openpilot$"
 
 # Mobile SSH Clients
 
@@ -38,14 +40,32 @@ Putty is a simple beginner friendly way to connect to a comma device via SSH.
 * iOS
   * Termius - https://apps.apple.com/us/app/termius-ssh-shell-console-terminal/id549039908
 
+## JuiceSSH Client
+1. Download and install [JuiceSSH.](https://play.google.com/store/apps/details?id=com.sonelli.juicessh)
+2. Get the IP address of your KommuVision in settings under `Settings > WiFi > Open WiFi Settings > More Options > Three Dots in Top Left > Advanced` (Please make sure your KommuVision and your computer connect to the same WiFi)
+3. Make sure `Settings > Network > Enable SSH` is enabled. It should be green.
+4. Open JuiceSSH, and enter the address as `<ip_address>` where <ip_address> is your device IP and the port to `8022`
+
+![new-connection](https://user-images.githubusercontent.com/13085421/134459256-87813a63-f6a6-4e88-b5be-cc04d9dddc90.jpg)
+
+5. Create a new identity as shown below and set the private key:
+
+![new-identity](https://user-images.githubusercontent.com/13085421/134459278-2daef023-3d46-450e-a6b5-7eeaf0638a16.jpg)
+
+6. Import the pem file, which is the private key file:
+
+![import](https://user-images.githubusercontent.com/13085421/134459304-bbbb184d-ee2f-40c5-8891-964b282b7c59.jpg)
+
+7. Go back to connections and click on connect.
+
 # Troubleshoot SSH Issues
 
 ## When SSH is automatically enabled/disabled
 **WiFi**\
-SSH is automatically enabled with a clean comma 2 factory reset. It is disabled once you start installing dashcam or custom software. You then will need to enable SSH through the phone's UI settings if you want to SSH after install. SSH'ing into the phone before installing software (and typing `tmux a`) is helpful in understanding what is going on if you are having trouble performing your install.\
+SSH is automatically enabled with a clean KommuVision factory reset. It is disabled once you start installing dashcam or custom software. You then will need to enable SSH through the phone's UI settings if you want to SSH after install. SSH'ing into the phone before installing software (and typing `tmux a`) is helpful in understanding what is going on if you are having trouble performing your install.\
 \
 **LTE**\
-You can always SSH via the LTE connection. Follow the guide here: [https://ssh.comma.ai](https://ssh.comma.ai)
+You can always SSH via the LTE connection with the same methods.
 
 ## Invalid Format when trying to connect
 Something is wrong with your private key.  Again, Putty and OpenSSH private keys are in different formats, make sure you are using the correct one.
@@ -55,8 +75,6 @@ The IP address to your device is wrong in some way.  Are both your computer and 
 
 ## Permission denied (publickey,keyboard-interactive)
 This is a generic authentication error and could mean many things.  Did you enable SSH on the device?  If you entered a GitHub Username, did you use a private key that matches one in your GitHub account? Did you correctly download and save the private key file?  Does the private key have the correct permissions?
-
-With the 0.8.3 update, the SSH requirements have changed. If you have previously SSH'd into your device, you may need to delete the old key from from the '/user/.ssh' folder. Remove the key from 'known_hosts' as well as the key file, especially if you have used workbench in the past.
 
 ## `port 22: Connection refused`
 
