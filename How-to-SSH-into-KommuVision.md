@@ -2,7 +2,8 @@ Table of Contents
 =================
 
    * [Laptop Client](#laptop-client)
-      * [Putty SSH Client](#putty-ssh-client)
+      * [Putty SSH Client for Windows](#putty-ssh-client)
+      * [OpenSSH Client on MacOS](#openssh-client-on-macos)
    * [Mobile SSH Clients](#mobile-ssh-clients)
       * [JuiceSSH Client](#juicessh-client)
    * [Troubleshoot SSH Issues](#troubleshoot-ssh-issues)
@@ -28,6 +29,31 @@ Putty is a simple beginner friendly way to connect to a KommuVision via SSH.
 ![Putty Private Key](https://user-images.githubusercontent.com/3046315/86837824-54c1e300-c054-11ea-9b61-fdbfefa8e834.png)
 
 6. Finally, click `Open` on the bottom of the program, and if all works correctly, an SSH connection will be created. You will see a prompt with "root@localhost:/data/openpilot$"
+
+## OpenSSH Client on MacOS
+MacOS already comes with a SSH client and has everything you need to SSH into KommuVision. No additional software download or installation required.
+
+1. Open Terminal. You can find Terminal by opening Spotlight in the top-right corner and typing "Terminal".
+2. Type in the following command to create the .ssh directory if it isn’t already created. 
+
+```mkdir -p ~/.ssh/```
+
+3. We can use the following command to open a new blank file for us to paste our key into:
+
+```vim ~/.ssh/openpilot_rsa```
+
+4. After pasting it, press ESC on your keyboard, then type :wq! to save. Then run:
+
+```chmod 600 ~/.ssh/openpilot_rsa```
+
+![img](https://cdn-images-1.medium.com/max/1600/1*0HXvLD0GYUH0CCRjhRu1yQ.gif)
+
+5. Make sure your KommuVision and your computer connect to the same WiFi or network.
+6. Get the IP address of your KommuVision in settings under `Settings > Network > WiFi Settings > Three Dots in Top Right > Advanced` and scroll to the bottom.
+7. To ssh, just:
+
+```ssh root@<IP_ADDRESS_OF_KOMMUVISION> -p 8022 -i ~/.ssh/openpilot_rsa```
+
 
 # Mobile SSH Clients
 
