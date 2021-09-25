@@ -26,7 +26,7 @@ When you are traveling 5 m/s `1.5` is the value that bukapilot uses, for 35 m/s 
 * ```lateralTuning.pid.kpV``` is the proportional gain for the lateral controller.
   * If turning overshoots the center at a high frequency, decrease it
   * If turning not enough, increase it
-* ```lateralTuning.pid.kiV``` is the integral gain for the lateral controller. The function is to correct the small error that the ``kpV``` cannot correct while it is already near the center.
+* ```lateralTuning.pid.kiV``` is the integral gain for the lateral controller. The function is to correct the small error that the ```kpV``` cannot correct while it is already near the center.
   * Too high: it gets to center without oscillations, but it takes too long to center. If you hit a bump or give the wheel a quick nudge, it should oscillate 3 times before coming to steady-state. If the wheel oscillates forever (critically damped), then your ```kpV``` or ```kiV``` or both are too high.
   * Too low: You get a low frequency oscillation trying to get to the center
 * ```lateralTuning.pid.kf``` is the feedforward constant. It can be said as the constant required to hold your steering during a turn. It governs how smooth your turn is.
