@@ -5,7 +5,7 @@ To access the tuning constants which governs your vehicle, access ```selfdrive/c
 
 ## PID tuning strategy
  - Vary one parameter at a time, by less than 10%. Parameters affect each other.
- - Use a well known test route with excellent lane markings, long straights, varying curvature, varying speeds speeds.
+ - Use a well known test route with excellent lane markings, long straights, varying curvature, varying speeds.
  - Avoid instability
   - Undertuned is sloppy, late, weave
   - Overtuned is jerky, too early, over-correcting, oscillating
