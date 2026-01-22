@@ -14,7 +14,7 @@ Table of Contents
 Putty is a simple beginner friendly way to connect to a KommuAssist via SSH.
 1. Download and install [Putty.](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 2. Get the IP address of your KommuAssist from the app settings. (Please make sure your KommuAssist and your computer connect to the same network)
-3. Make sure the toggle `Enable SSH` is enabled.
+3. Make sure the toggle `Enable SSH` is enabled on the app settings.
 4. Open Putty, and enter the hostname as `kommu@<ip_address>` where <ip_address> is your device IP.
 5. Load the private key file in `Connection > SSH > Auth > Private key for authentication`:
 
@@ -58,7 +58,7 @@ MacOS already comes with a SSH client and has everything you need to SSH into Ko
 ## Termius Client
 1. Download and install Termius from Playstore or Appstore.
 2. Get the IP address of your KommuAssist from the app settings. (Please make sure your KommuAssist and your computer connect to the same network)
-3. Make sure the toggle `Enable SSH` is enabled.
+3. Make sure the toggle `Enable SSH` is enabled on the app settings.
 4. Open Termius, the only thing you need to fill up is 
   * IP or Hostname: <ip address>
   * Username: kommu
