@@ -5,7 +5,7 @@ Table of Contents
       * [Putty SSH Client for Windows](#putty-ssh-client)
       * [OpenSSH Client on MacOS](#openssh-client-on-macos)
    * [Mobile SSH Clients](#mobile-ssh-clients)
-      * [JuiceSSH Client](#juicessh-client)
+      * [Termius Client](#termius-client)
 
 # Laptop Client
 ## Putty SSH Client
